@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bowbosh22.github.io/paix-hotel-demo/sitemap.xml
