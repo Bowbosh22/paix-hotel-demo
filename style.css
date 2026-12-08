@@ -1,4 +1,4 @@
-/* Léon Hotel — démo Atelier KPM
+/* Hôtel de la Paix — démo Atelier KPM
    Direction : bleu/vert du logo, Montserrat gras (proche du logo), photos au premier plan. */
 :root{
   --ink:#0c1f3a; --paper:#f4f7fb; --white:#fff; --grey:#55637a; --rule:#0c1f3a; --soft:#dde5f0;
@@ -208,7 +208,6 @@ footer.site .legal{border-top:1px solid #2a3a52;padding-top:1rem;margin-top:.3re
   .rate{left:1rem;right:1rem;width:auto;bottom:.75rem;padding:.8rem 1rem}
   .rate-t{font-size:1.05rem;margin-bottom:.6rem}
 }
-@media (max-width:30rem){footer.site .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{scroll-behavior:auto}}
 
 /* ===== En-tête : liens rapides (toutes les pages) ===== */
@@ -313,7 +312,7 @@ body.home{--paper:#0c1f3a;--ink:#eae8e2;--grey:#a29f98;--rule:#25395a;--soft:#16
 }
 @media (prefers-reduced-motion:reduce){.panel,.panel img,.q,.panel .ht,.panel .vt{transition:none}}
 
-/* Logo Léon Hotel : pictogramme + mot-symbole sans empattement gras (bleu / vert) */
+/* Logo Hôtel de la Paix : pictogramme + mot-symbole sans empattement gras (bleu / vert) */
 :root{--lb:#2a62c4;--lg:#1f9a35}
 body.home{--lb:#6aa6f5;--lg:#4cc152}
 .brand{display:inline-flex;align-items:center;gap:.7rem;letter-spacing:0;text-transform:none;justify-self:center}
@@ -495,16 +494,15 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .rc-ph img{object-position:center 74%}
 .rc-ph{position:relative}
 .rc-ph img{position:absolute;inset:0}
+[hidden]{display:none!important}
 
-/* photos du quartier + bandeau newsletter */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
-.trio img{width:100%;aspect-ratio:3/4;object-fit:cover}
-@media (max-width:40rem){.trio{grid-template-columns:1fr;gap:1rem}.trio img{aspect-ratio:3/2}}
+/* accueil : bandeau newsletter + trio photos */
+.trio{display:flex;gap:1.5rem;margin-top:3.5rem}
 .nlb{margin-top:3rem}
 .nlb-ph{position:relative;height:min(40vw,34rem);overflow:hidden}
 .nlb-ph img{width:100%;height:100%;object-fit:cover;max-width:none}
 .nlb-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,31,58,.45),rgba(12,31,58,0) 30%,rgba(12,31,58,0) 60%,rgba(12,31,58,.85))}
-.nlb-band{background:#1a8f33;color:#fff;padding:2.6rem 1.25rem 2.8rem}
+.nlb-band{background:#1b7f2d;color:#fff;padding:2.6rem 1.25rem 2.8rem}
 .nlb-in{max-width:77.5rem;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:2rem 3rem;align-items:center}
 .nlb h2{margin:0;font:700 clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .nlb form{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem 1.5rem;align-items:end}
@@ -513,53 +511,15 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .nlb form input::placeholder{color:rgba(255,255,255,.75)}
 .nlb form input:focus{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
 .nlb .btn{background:transparent;border:1px solid #fff;color:#fff;padding:.95rem 2rem}
-.nlb .btn:hover{background:#fff;color:#1a8f33}
+.nlb .btn:hover{background:#fff;color:#1b7f2d}
 .nlb .check{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:.6rem;font:400 .8rem/1.4 var(--text);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.92)}
 .nlb .check input{margin-top:.2rem;accent-color:#0c1f3a}
 .nlb .sent{grid-column:1/-1;margin:0;padding:.7rem 1rem;border:1px solid #fff;color:#fff;background:rgba(255,255,255,.12)}
 @media (max-width:60rem){.nlb-in{grid-template-columns:1fr}.nlb form{grid-template-columns:1fr}.nlb .btn{justify-self:start}.nlb-ph{height:52vw}}
-
-.trio.duo2{grid-template-columns:repeat(2,1fr)}
-.trio.duo2 img{aspect-ratio:4/5}
-@media (max-width:40rem){.trio.duo2{grid-template-columns:1fr}.trio.duo2 img{aspect-ratio:4/5}}
-.vis{padding-bottom:0}
-.vis-in{display:grid;grid-template-columns:.8fr 1.4fr;gap:3rem;align-items:center}
-.vis-t h2{margin:.4rem 0 1.2rem}
-.vis-t p:not(.mono){color:var(--grey);max-width:30rem;margin:0 0 .8rem}
-.vis-v{position:relative;background:#000}
-.vis-v video{width:100%;aspect-ratio:16/9;display:block;background:#000;object-fit:cover}
-.vis-play{position:absolute;inset:0;border:0;background:rgba(12,31,58,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff}
-.vis-play[hidden]{display:none}
-.vis-play span{width:5rem;height:5rem;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding-left:.3rem;background:rgba(12,31,58,.45);transition:transform .2s,background .2s}
-.vis-play:hover span,.vis-play:focus-visible span{transform:scale(1.08);background:#1a8f33;border-color:#1a8f33}
-@media (max-width:60rem){.vis-in{grid-template-columns:1fr;gap:1.5rem}}
-
-/* vidéo verticale : affichée en entier, sans rognage */
-.vis-in{grid-template-columns:1fr 1fr}
-.vis-v{justify-self:center;width:min(100%,24rem);aspect-ratio:9/16;max-height:82vh}
-.vis-v video{width:100%;height:100%;aspect-ratio:9/16;object-fit:contain}
-@media (max-width:60rem){.vis-in{grid-template-columns:1fr}.vis-v{width:min(100%,22rem)}}
-
-/* 3 photos : plus compactes, façon Oyster Box */
-.trio,.trio.duo2{grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;width:min(100vw - 2.5rem,96rem);position:relative;left:50%;transform:translateX(-50%)}
-.trio img,.trio.duo2 img{aspect-ratio:1/1;max-height:30rem;height:auto}
-@media (max-width:40rem){.trio,.trio.duo2{grid-template-columns:1fr;width:100%;left:0;transform:none;gap:1rem}.trio img,.trio.duo2 img{aspect-ratio:4/3;max-height:none}}
-
-/* photos du quartier : formats d'origine, sans rognage (même hauteur, largeur selon la photo) */
 .trio,.trio.duo2{display:flex;gap:1.5rem;align-items:flex-start;width:min(100vw - 2.5rem,74rem)}
 .trio img,.trio.duo2 img{aspect-ratio:auto;max-height:none;height:auto;width:auto;min-width:0;flex:var(--r,.75) 1 0;object-fit:contain}
 @media (max-width:40rem){.trio,.trio.duo2{flex-direction:column;width:100%;gap:1rem}.trio img,.trio.duo2 img{width:100%;flex:none}}
 
-/* plan d'accès : carte Google Maps */
-.loc{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid rgba(255,255,255,.14)}
-.loc-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
-.loc h2{margin:.4rem 0 1rem}
-.loc-txt p{margin:0 0 1rem}
-.loc-a{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
-.loc-l{color:inherit;text-decoration:underline;text-underline-offset:.25em;font-size:.9rem}
-.loc-map{position:relative;aspect-ratio:4/3;min-height:0;max-height:19rem;background:rgba(255,255,255,.06);overflow:hidden;border-radius:12px}
-.loc-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:52rem){.loc-in{grid-template-columns:1fr}.loc-map{aspect-ratio:4/3;min-height:14rem;max-height:none}}
 
 /* page Chambres : en-tête réduit pour voir tout de suite les chambres */
 .hero.small.compact .inner{padding-block:clamp(1.4rem,3vw,2.4rem)}
@@ -588,12 +548,18 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .overhero .hero.small .inner{padding-top:calc(clamp(1.4rem,3vw,2.4rem) + 5.2rem)}
 @media (max-width:52rem){.overhero .brand .mark,.overhero header.site.solid .brand .mark{height:2.2rem}}
 @media (max-width:40rem){.overhero .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem;padding-inline:.9rem}.overhero .brand .mark,.overhero header.site.solid .brand .mark{height:1.9rem}.overhero header.site .bar .btn{padding:.6rem .85rem}}
-
-.reach{list-style:none;padding:0;margin:1rem 0 .8rem;max-width:30rem}
-.reach li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid rgba(0,0,0,.1)}
-.reach li b{font-weight:600}
-.reach li span{color:#6b6b6b;white-space:nowrap}
-
+/* Nous trouver + accès */
+.loc{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid rgba(255,255,255,.14)}
+.loc-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.loc h2{margin:.4rem 0 1rem}
+.loc-txt p{margin:0 0 1rem}
+.loc-a{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.loc-l{color:inherit;text-decoration:underline;text-underline-offset:.25em;font-size:.9rem}
+.loc-map{position:relative;aspect-ratio:4/3;min-height:0;max-height:19rem;background:rgba(255,255,255,.06);overflow:hidden;border-radius:12px}
+.loc-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:52rem){.loc-in{grid-template-columns:1fr}.loc-map{aspect-ratio:4/3;min-height:14rem;max-height:none}}
 .split.transfer{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);max-width:62rem;margin-inline:auto}
 .split.transfer .ph{aspect-ratio:3/2;max-height:15rem;border-radius:12px}
 @media(max-width:800px){.split.transfer{grid-template-columns:1fr}.split.transfer .ph{max-height:13rem}}
+.acces-map{max-width:none;width:100%;margin:1.8rem 0 0;max-height:none;aspect-ratio:21/9;border-radius:12px}
+@media(max-width:800px){.acces-map{aspect-ratio:4/3;min-height:14rem}}
