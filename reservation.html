@@ -81,7 +81,6 @@
         <h3 id="h3" tabindex="-1">Personnalisez votre séjour</h3>
         <p class="sub" id="sub3"></p>
         <div class="xgrid"><div class="xopts" id="xopts"></div><aside class="card cart" id="cart" aria-label="Récapitulatif de votre séjour"></aside></div>
-        <p class="note-s">Les tarifs des options sont indicatifs et <span class="tbc">à confirmer avec l'hôtel</span>.</p>
         <div class="nav"><button class="btn ghost" type="button" data-prev>Retour</button><button class="btn" type="button" data-next>Continuer</button></div>
       </section>
       <section class="st" data-st="4" aria-labelledby="h4" hidden>
@@ -161,7 +160,7 @@ dialog.rph img{max-height:72vh}.rph-nav{display:flex;align-items:center;justify-
 (function(){
 var WA='242066797580',MAIL='';
 var SB_URL='https://eetuxvpykvedlsujxxvd.supabase.co',SB_KEY='sb_publishable_g5yhqAHpirBpQmeBWjw5PQ_qwC762me';
-var BF=10000,XO=[{id:'bf',img:'option-petit-dejeuner.jpg',n:'Petit-déjeuner',d:'10 000 FCFA par nuit, pour 2 personnes',p:10000,night:true},{id:'tr',img:'option-transfert.jpg',n:'Transfert Beach – aéroport',d:'Tarif indicatif, à confirmer',p:10000},{id:'veh',img:'option-vehicule.jpg',n:'Location de véhicule Jetour T2',d:'Tarif indicatif, à confirmer',p:100000},{id:'bat',img:'option-bateau.jpg',n:'Affrètement de bateau vers Kinshasa',d:'Tarif indicatif, à confirmer',p:130000}],sel={},fromRoom=false,ROOMS=[{id:'standard',n:'Standard',p:50000},{id:'excellence',n:'Excellence',p:70000},{id:'twin',n:'Twin',p:90000},{id:'f3',n:'Appartement F3',p:150000}];
+var BF=10000,XO=[{id:'bf',img:'option-petit-dejeuner.jpg',n:'Petit-déjeuner',d:'10 000 FCFA par nuit, pour 2 personnes',p:10000,night:true},{id:'tr',img:'option-transfert.jpg',n:'Transfert Beach – aéroport',d:'',p:10000},{id:'veh',img:'option-vehicule.jpg',n:'Location de véhicule Jetour T2',d:'',p:100000},{id:'bat',img:'option-bateau.jpg',n:'Affrètement de bateau vers Kinshasa',d:'',p:130000}],sel={},fromRoom=false,ROOMS=[{id:'standard',n:'Standard',p:50000},{id:'excellence',n:'Excellence',p:70000},{id:'twin',n:'Twin',p:90000},{id:'f3',n:'Appartement F3',p:150000}];
 var $=function(i){return document.getElementById(i)};var DK='paix_resa_draft';
 function sv(){try{var a=$('b-arr'),d=$('b-dep');if(!a||!a.value||!d||!d.value)return;localStorage.setItem(DK,JSON.stringify({a:a.value,d:d.value,p:$('b-pers').value,r:room,s:sel,st:Math.min(st,3),t:Date.now()}))}catch(e){}}
 function clr(){try{localStorage.removeItem(DK)}catch(e){}}
@@ -259,10 +258,10 @@ sendReq({arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,t
   if(res&&res.ok)ok(res.ref||ref);else legacy();
 });
 function legacy(){
-var Q={'standard':["la disponibilité d'une chambre Standard","les conditions d'annulation"],
-'excellence':["la disponibilité d'une chambre Excellence","les conditions d'annulation"],
-'twin':["la disponibilité d'une chambre Twin","les conditions d'annulation"],
-'f3':["la disponibilité de l'appartement F3","les conditions d'annulation"]};
+var Q={'standard':["la disponibilité d'une chambre Standard"],
+'excellence':["la disponibilité d'une chambre Excellence"],
+'twin':["la disponibilité d'une chambre Twin"],
+'f3':["la disponibilité de l'appartement F3"]};
 var L=["Bonjour, je souhaite réserver une chambre *"+r.n+"* à l'Hôtel de la Paix.","","*Arrivée* : "+fr(arr.value),"*Départ* : "+fr(dep.value)+" ("+n+(n>1?" nuits":" nuit")+")","*Personnes* : "+pers.value,"*Tarif indicatif* : "+fmt(r.p)+" FCFA / nuit"+(extras().length?" + options ("+extras().map(function(x){return x.n}).join(', ')+")":"")+", soit "+fmt(tot(r))+" FCFA pour le séjour"];
 if(sp)L.push("*Demande spécifique* : "+sp);
 L.push("","Pouvez-vous me confirmer :");(Q[r.id]||[]).forEach(function(x){L.push("- "+x)});L.push("- le tarif définitif");
